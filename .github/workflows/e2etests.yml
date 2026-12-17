@@ -18,7 +18,7 @@ jobs:
       uses: actions/checkout@v7
 
     - name: Set up JDK 21
-      uses: actions/setup-java@v5.6.0
+      uses: actions/setup-java@v6.3.0
       with:
         java-version: '21'
         distribution: 'zulu'
@@ -51,7 +51,7 @@ jobs:
       if: always()
       uses: test-summary/action@v2
       with:
-        paths: "target/surefire-reports/junitreports/TEST-*.xml"
+        paths: "target/surefire-reports/**/TEST-*.xml"
 
     - name: Cleanup
       if: always()
