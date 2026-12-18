@@ -41,7 +41,7 @@ This repository is a **production-ready starter kit** for SHAFT_Engine users, el
 ## ⚡ Getting Started (Prerequisites and Dependencies)
 
 ### Prerequisites
-- **Java Development Kit (JDK) 21+** (recommended JDK 24 for latest features)
+- **Java Development Kit (JDK) 25+**
 - **Apache Maven 3.6.3+** 
 - Modern IDE (e.g., IntelliJ IDEA, Eclipse, VS Code with Java extensions)
 - **Docker** (optional, for Selenium Grid testing)
@@ -71,7 +71,7 @@ This repository is a **production-ready starter kit** for SHAFT_Engine users, el
 
 ### IDE Setup (IntelliJ IDEA Recommended)
 1. Import the project as a Maven project
-2. Ensure the Project SDK is set to JDK 21+
+2. Ensure the Project SDK is set to JDK 25+
 
 ---
 
