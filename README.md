@@ -100,7 +100,10 @@ using_SHAFT_Engine/
 │           └── 📁 META-INF/
 │               └── 📁 services/                 # Service configurations for listeners
 ├── 📁 .github/
+│   ├── 📄 dependabot.yml                       # 🤖 Weekly grouped dependency updates
 │   └── 📁 workflows/
+│       ├── 📄 ci.yml                           # ✅ Maven build & test-compile verification
+│       ├── 📄 dependabot-auto-merge.yml        # 🔀 Auto-merge Dependabot PRs when checks pass
 │       ├── 📄 e2etests.yml                     # 🚀 CI/CD pipeline configuration
 │       └── 📄 sync-template.yml                # 🔄 Automated template sync
 └── 📁 target/                                   # 📈 Generated reports and artifacts
@@ -310,7 +313,7 @@ The included GitHub Actions workflow provides:
 3. Try the [troubleshooting guide](https://shafthq.github.io/troubleshooting/)
 
 **When Opening an Issue, Include:**
-- SHAFT_Engine version (`mvn dependency:tree | grep SHAFT`)
+- SHAFT_Engine version (`mvn dependency:tree | grep -i shaft`)
 - Java version (`java -version`)
 - Operating System and Browser versions
 - Complete error stack trace

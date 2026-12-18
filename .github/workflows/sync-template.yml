@@ -7,13 +7,23 @@ on:
   workflow_dispatch:
     # Allow manual trigger
 
+permissions: {}
+
+concurrency:
+  group: sync-template
+  cancel-in-progress: true
+
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -34,11 +44,18 @@ jobs:
             local target_path="/tmp/template/$file_path"
             mkdir -p "$(dirname "$target_path")"
 
-            if curl -f -s -o "$target_path" "$TEMPLATE_BASE/$file_path"; then
+            local http_code
+            http_code=$(curl -sSL -w '%{http_code}' -o "$target_path" "$TEMPLATE_BASE/$file_path")
+            if [ "$http_code" -eq 200 ]; then
               echo "Downloaded: $file_path"
               return 0
-            else
+            elif [ "$http_code" -eq 404 ]; then
+              rm -f "$target_path"
               echo "Skipped (not in template): $file_path"
+              return 0
+            else
+              rm -f "$target_path"
+              echo "Error downloading $file_path (HTTP $http_code)" >&2
               return 1
             fi
           }
@@ -122,7 +139,7 @@ jobs:
 
       - name: Create Pull Request
         if: steps.sync-files.outputs.changes_made == 'true'
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: template-sync-${{ github.run_number }}

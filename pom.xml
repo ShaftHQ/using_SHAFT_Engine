@@ -9,7 +9,7 @@
 
     <properties>
         <!-- Make sure you point to the latest release version: https://github.com/ShaftHQ/SHAFT_ENGINE/releases -->
-        <shaft_engine.version>10.4.20261213</shaft_engine.version>
+        <shaft_engine.version>10.4.20261217</shaft_engine.version>
         <jdk.version>21</jdk.version>
         <aspectjweaver.version>1.9.27</aspectjweaver.version>
         <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
@@ -20,7 +20,7 @@
     <dependencies>
         <dependency>
             <groupId>io.github.shafthq</groupId>
-            <artifactId>SHAFT_ENGINE</artifactId>
+            <artifactId>shaft-engine</artifactId>
             <version>${shaft_engine.version}</version>
         </dependency>
         <dependency>
@@ -36,8 +36,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>${maven-compiler-plugin.version}</version>
                 <configuration>
-                    <source>${jdk.version}</source>
-                    <target>${jdk.version}</target>
+                    <release>${jdk.version}</release>
                     <encoding>UTF-8</encoding>
                     <maxmem>10240m</maxmem>
                     <meminitial>1024m</meminitial>

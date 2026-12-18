@@ -53,6 +53,21 @@ This directory contains automated workflows for the repository.
 - Always review changes before merging
 - If you have custom modifications, you may need to manually adjust files after merging
 
+### 3. Build Verification (`ci.yml`)
+
+**Purpose:** Verifies Maven compilation and dependency resolution on every pull request and push to `main`
+
+**Triggers:**
+- Pull requests targeting `main`
+- Push to `main` branch
+
+### 4. Dependabot Auto-Merge (`dependabot-auto-merge.yml`)
+
+**Purpose:** Arms Dependabot pull requests for auto-merge once required checks pass (requires repository `allow_auto_merge` to be enabled)
+
+**Triggers:**
+- `pull_request_target` (`opened`, `reopened`, `synchronize`) for `dependabot[bot]`
+
 ## Workflow Maintenance
 
 If you need to modify the workflows:
